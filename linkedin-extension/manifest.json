@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "ATS Auto-Tailor Companion",
+  "version": "1.0.0",
+  "description": "Scrapes JDs, redirects to the ATS tailoring dashboard, and autofills LinkedIn applications.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.linkedin.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/jobs/*",
+        "https://www.linkedin.com/jobs/view/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    },
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*",
+        "https://*.web.app/*",
+        "https://*.firebaseapp.com/*"
+      ],
+      "js": ["dashboard-sync.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
